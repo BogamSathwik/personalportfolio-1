@@ -2,8 +2,8 @@
 
 A one-screen interactive portfolio inspired by the reference site: giant frosted-glass
 name ("SATHWIK"), Sathwik's illustrated mascot that leans toward your cursor, a
-hand-drawn hover menu, project logo bursts, day/night sky, pop sounds, and a
-WhatsApp button that opens a chat — all in vanilla HTML/CSS/JS (no build step).
+hand-drawn hover menu, project logo bursts, day/night sky, and pop sounds
+— all in vanilla HTML/CSS/JS (no build step).
 
 ## Run it
 
@@ -58,15 +58,13 @@ Each becomes a picker entry with its own background font.
 
 ### 3. About text + email
 - 1–2 sentences: who you are + what you make/do. (Draft it yourself, or give me facts and I'll polish it.)
-- Your public email shown on the Contact panel (click-to-copy built in).
+- Your public email shown on the Contact panel (click-to-copy built in, plus a
+  transparent glass **Email me** button that opens Gmail compose pre-addressed to it).
 - **Where:** paste in chat. → `ABOUT` / `CONTACT` in `js/config.js`.
 
-### 4. WhatsApp only (done)
-All social links and follower counts were removed. The site has a text-only
-**WhatsApp** option in the top nav pill (no icon) and in the hover menu
-(tap/hover the mascot → WhatsApp); tapping either opens
-`https://wa.me/917013001682`. To change the number, edit `WHATSAPP` in `js/config.js`
-(keep the country code: `91` + number).
+### 4. WhatsApp — removed (done)
+The WhatsApp button was removed from the top nav and the hover menu, per
+request — this is a personal portfolio (Projects / About / Contact only).
 
 ### 5. Your projects (name, link, logo, one-liner)
 For each project: **name**, **live URL**, **one-line description**, and a **logo** if you have one.
@@ -98,7 +96,7 @@ css/style.css         UI: nav, glass name, mascot, bursts, picker, panels, mobil
 css/sky.css           day/night worlds, moon/sun, hills, sunset/sunrise
 css/projects.css      project backdrop worlds + card
 js/config.js          ★ EDIT ME — your name, about, email, socials, projects, looks, music
-js/main.js            layout, modes, hover menu, picker, WhatsApp/day-night wiring
+js/main.js            layout, modes, hover menu, picker, day-night wiring
 js/sound.js           pop/tick/click UI sounds (Web Audio)
 assets/mascot/me.png  Sathwik's mascot (processed from images/good1.png — originally transparent;
                       assets/mascot/me-good-cutout.png is the good.png experiment, kept as alternate)
@@ -107,8 +105,7 @@ images/               original artwork (good.png white-bg, good1.png transparent
 ```
 
 ## Interactions cheat-sheet
-- **Hover the mascot** → hand-drawn menu (About/Projects/Socials/Contact). Click mascot = poke.
-- **WhatsApp** (top-nav text button or hover-menu label) → opens `wa.me/917013001682`. **Esc** closes panels/menus.
+- **Hover the mascot** → hand-drawn menu (About/Projects/Contact). Click mascot = poke. **Esc** closes panels/menus.
 - **Click the moon/sun** (or pill icon) → sunset/sunrise day-night switch (remembered).
 - **Left wheel:** scroll/click thumbnails to switch looks (font + mascot change).
 - Everything works with keyboard + touch; mobile layout is fully responsive.

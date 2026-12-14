@@ -162,6 +162,17 @@ button.bgpanel__big:hover, button.bgpanel__big:focus-visible { filter: brightnes
 .bgpanel__text { margin: 0 0 12px; max-width: 48ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.6; color: var(--ink-2); }
 .bgpanel__side--left .bgpanel__text { margin-left: auto; }
 .bgpanel__note { display: block; margin-top: 10px; font-family: var(--hand); font-size: 24px; font-weight: 700; color: var(--ink-2); }
+/* Contact: transparent glass "Email me" button → Gmail compose, pre-addressed */
+.bgpanel__mailbtn {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 11px 22px;
+  border-radius: 999px; background: var(--glass); box-shadow: var(--glass-edge), 0 4px 18px rgba(0,0,0,.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.45) brightness(1.06); backdrop-filter: blur(18px) saturate(1.45) brightness(1.06);
+  color: var(--ink); font-size: 14px; font-weight: 600; letter-spacing: .02em; text-decoration: none;
+  transition: background .2s, transform .2s var(--ease);
+}
+.bgpanel__mailbtn svg { width: 16px; height: 16px; flex: none; }
+.bgpanel__mailbtn:hover, .bgpanel__mailbtn:focus-visible { background: var(--glass-hover); transform: translateY(-1px); outline: none; }
+.bgpanel__mailbtn:active { transform: translateY(0) scale(.98); }
 
 /* ── Mascot ── */
 .mascot2d {

@@ -11,28 +11,19 @@ export const SITE = {
 export const ABOUT = {
   headline: ['Hey,', "I'm", 'Sathwik'],
   text: [
-    'AI website builder and software-related services for people and businesses.',
-    'Modern, fast websites — built with AI-assisted workflows, delivered personally.',
+    'Information Technology undergraduate and website builder crafting modern, fast, and scalable websites — from concept to launch.',
+    'With strong foundations in Python, SQL, web development, data structures, and software engineering, I build clean, reliable solutions designed to grow with the user.',
   ],
 };
 
 export const CONTACT = {
-  email: 'bogamsathwik@gmail.com',   // click the big email to copy it
+  email: 'bogamsathwik@gmail.com',   // click the big email to copy it; the glass "Email me" button opens Gmail compose to this address
 };
 
-// WhatsApp — clicking it (top nav text button, no icon, or the hover-menu label) opens a chat.
-// wa.me needs the country code: 91 (India) + your 10-digit number.
-export const WHATSAPP = {
-  label: 'WhatsApp',
-  url: 'https://wa.me/917013001682',
-  number: '7013001682',
-};
-
-// Menu entries: 'about' | 'projects' | 'contact' | 'whatsapp' (external) | https:// link
+// Menu entries: 'about' | 'projects' | 'contact' | https:// link
 export const MENU = [
   { label: 'Projects', action: 'projects' },
   { label: 'About', action: 'about' },
-  { label: 'WhatsApp', action: 'whatsapp' },
   { label: 'Contact', action: 'contact' },
 ];
 

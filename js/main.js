@@ -1,9 +1,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 //  Main conductor: layout, giant glass name, mascot, hover menu, modes
-//  (about / contact / projects), WhatsApp, day/night, look picker.
+//  (about / contact / projects), day/night, look picker.
 //  Your content lives in config.js — edit that, not this.
 // ─────────────────────────────────────────────────────────────────────────────
-import { SITE, ABOUT, CONTACT, MENU, PROJECTS, LOOKS, MASCOT_IMAGE, WHATSAPP } from './config.js';
+import { SITE, ABOUT, CONTACT, MENU, PROJECTS, LOOKS, MASCOT_IMAGE } from './config.js';
 import { sfx, isMuted, setMuted } from './sound.js';
 
 const $ = (s) => document.querySelector(s);
@@ -402,8 +402,13 @@ function renderPanel(kind) {
     const host = at > 0 ? CONTACT.email.slice(at) : '';
     const part = (t) => `<button class="bgpanel__big" data-fit type="button" aria-label="Copy email ${esc(CONTACT.email)}">${esc(up(t))}</button>`;
     panelLeft.innerHTML = '<p class="bgpanel__kicker">Contact</p>' + part(user);
-    panelRight.innerHTML = part(host) + '<span class="bgpanel__note">click to copy</span>';
+    // Glass "Email me" button → Gmail compose with this address pre-filled in To:
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT.email)}`;
+    const mailIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+    panelRight.innerHTML = part(host) + '<span class="bgpanel__note">click to copy</span>' +
+      `<a class="bgpanel__mailbtn" href="${esc(gmailUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Email ${esc(CONTACT.email)} on Gmail">${mailIcon}Email me</a>`;
     panel.querySelectorAll('button.bgpanel__big').forEach((b) => b.addEventListener('click', copyEmail));
+    panelRight.querySelector('.bgpanel__mailbtn')?.addEventListener('click', () => sfx.click());
   }
 }
 const isPanelMode = (m) => m === 'about' || m === 'contact';
@@ -507,8 +512,7 @@ function setMode(next) {
 }
 function runAction(action) {
   sfx.click();
-  if (action === 'whatsapp') window.open(WHATSAPP.url, '_blank', 'noopener');
-  else if (action === 'home') setMode('idle');
+  if (action === 'home') setMode('idle');
   else if (isBurstMode(action) || isPanelMode(action)) setMode(mode === action ? 'idle' : action);
   else if (/^https?:/.test(action)) window.open(action, '_blank', 'noopener');
 }
